@@ -1,7 +1,7 @@
 export const getmovies=async ()=>{
 
     try {
-        let response=await fetch("http://localhost:8080/movies");
+        let response=await fetch("https://bookmyshow-backend-lb9y.onrender.com/movies");
         return await response.json();
 
     } catch (e) {
@@ -18,7 +18,7 @@ export const getshows=async (movieid,selecteddate)=>{
         //selecteddate="2026-12-23";
 
         let response = await fetch(
-            `http://localhost:8080/shows?movieId=${movieid}&city=Hyderabad&date=${selecteddate}`
+            `https://bookmyshow-backend-lb9y.onrender.com/shows?movieId=${movieid}&city=Hyderabad&date=${selecteddate}`
         );
 
         return await response.json();
@@ -30,7 +30,7 @@ export const getshows=async (movieid,selecteddate)=>{
 
 export const getseats=async (showId)=>{
     try {
-        let response=await fetch(`http://localhost:8080/shows/${showId}/seats`)
+        let response=await fetch(`https://bookmyshow-backend-lb9y.onrender.com/shows/${showId}/seats`)
         return await response.json();
     } catch (error) {
         console.log(error);
@@ -56,10 +56,10 @@ export const bookticket = async (selectedseats, showid, logindata) => {
             body:  JSON.stringify({
     showId: `${showid}`,
     showSeatIds: selectedseats
-})
+          })
         };
 
-        let response = await fetch("http://localhost:8080/user/bookTicket", obj);
+        let response = await fetch("https://bookmyshow-backend-lb9y.onrender.com/user/bookTicket", obj);
 
         let data = await response.text();
 
@@ -72,20 +72,35 @@ export const bookticket = async (selectedseats, showid, logindata) => {
     }
 }
 
-export const login=async (loginformdata) => {
-    let obj={
-        "method":"POST",
-        "headers":{
-            "content-type":"Application/json"
-        },
-        "body": JSON.stringify({
-            "Email":`${loginformdata.username}`,
-            "password":`${loginformdata.password}`
-        })
-    }
 
-    let response =await fetch('http://localhost:8080/login',obj);
-    return await response.json();
+
+export const login = async (loginformdata) => {
+    try {
+        let obj = {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                "Email": `${loginformdata.username}`,
+                "password": `${loginformdata.password}`
+            })
+        };
+
+        let response = await fetch(
+    'https://bookmyshow-backend-lb9y.onrender.com/login',
+    obj
+);
+
+
+
+let data = await response.json();
+return data;
+
+
+    } catch (error) {
+        console.log("Login error:", error);
+    }
 }
 
 
@@ -97,7 +112,7 @@ export const getshowdetails= async (showId)=>{
 
 
   try {
-        let response=await fetch(`http://localhost:8080/shows/${showId}`)
+        let response=await fetch(`https://bookmyshow-backend-lb9y.onrender.com/shows/${showId}`)
         return await response.json();
     } catch (error) {
         console.log(error);

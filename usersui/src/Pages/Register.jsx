@@ -21,24 +21,35 @@ function handleingdata(value,field){
 
 const navigate=useNavigate();
 
+async function registerfun() {
+    try {
+        console.log(register);
 
-async function registerfun(){
-   console.log(register);
+        const response = await fetch(
+            "https://bookmyshow-backend-lb9y.onrender.com/register",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(register)
+            }
+        );
 
-   let obj={
-       method:"POST",
-       headers:{
-          "Content-Type": "application/json"  
-       },
-       body:JSON.stringify(register)
-   }
-  //  const response=await fetch("http://localhost:8080/register",obj);
-  //  console.log("response ",response.json());
- //   if(response.ok){
-         navigate("/");
-   // }
+        const data = await response.json();
 
+        console.log("Response:", data);
 
+        if (response.ok) {
+            window.alert("Registration successful");
+            navigate("/");
+        } else {
+            window.alert("Registration failed: " + JSON.stringify(data));
+        }
+
+    } catch (error) {
+        console.log("Registration error:", error);
+    }
 }
 
   return (
