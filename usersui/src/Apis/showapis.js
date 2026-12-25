@@ -45,13 +45,7 @@ export const getseats=async (showId)=>{
 export const bookticket = async (selectedseats, showid, logindata) => {
     try {
 
-        console.log("verify", logindata.accesToken);
-   console.log("showid =", showid);
-console.log("selectedseats =", selectedseats);
-console.log("Request body =", JSON.stringify({
-    showId: `${showid}`,
-    showSeatIds: selectedseats
-}));
+     
         let obj = {
             method: "POST",
             headers: {

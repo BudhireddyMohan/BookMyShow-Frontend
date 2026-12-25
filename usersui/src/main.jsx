@@ -7,9 +7,9 @@ import {Routes} from 'react-router-dom'
 import AboutMovie from './Pages/AboutMovie.jsx'
 import Home from './Pages/Home.jsx'
 createRoot(document.getElementById('root')).render(
-
+//basename="/BookMyShow-Frontend/usersui"
    <StrictMode>
-  <BrowserRouter>
+  <BrowserRouter >
    <App />
   </BrowserRouter>
    

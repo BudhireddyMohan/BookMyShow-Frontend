@@ -6,7 +6,7 @@ import "../BookMyShow.css"
 
 const Home = () => {
 
-  const { movies, setselectedmovie } = useContext(Contextapi)
+  const { logindata,movies, setselectedmovie } = useContext(Contextapi)
 
   const router = useNavigate()
 
@@ -17,15 +17,22 @@ const Home = () => {
 
   return (
     <>
+
+
+
+
+
       <div className="bms-navbar">
         <div className="bms-logo">bookmyshow</div>
 
-        <button
-          className="bms-login"
-          onClick={() => router("/LoginPage")}
-        >
-          Login
-        </button>
+        
+
+               {!logindata.accesToken ? (
+  <button className="bms-login" onClick={() => router("/LoginPage")}>
+    Login/register
+  </button>
+) : null}
+
 
    <button onClick={()=>{
       router("/HistoryPage")
@@ -78,10 +85,14 @@ const Home = () => {
           })}
 
         </div>
-
+             <h5>Register Threater Contact Number 1234567890</h5>
       </div>
     </>
   )
 }
 
 export default Home
+
+
+
+

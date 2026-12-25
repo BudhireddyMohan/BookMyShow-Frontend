@@ -111,7 +111,7 @@ const LoginPage = () => {
           </button>
 
         </form>
-
+              <button  onClick={() => navigate("/Register")}> register </button>
       </div>
     </>
 

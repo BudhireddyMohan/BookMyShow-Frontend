@@ -4,7 +4,8 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/BookMyShow-Frontend/usersui/',
+  //base: '/BookMyShow-Frontend/usersui/',
+  base: '/',
   devtools: {
     apply: 'serve',
   },

@@ -9,7 +9,7 @@ import SelectSeats from './Pages/SelectSeats'
 import LoginPage from './Pages/LoginPage'
 import Booked from './Pages/Booked'
 import HistoryPage from './Pages/HistoryPage'
-
+import Register from './Pages/Register'
 
 const App = () => {
 
@@ -61,6 +61,7 @@ getmoviedetails();
   <Routes>
     <Route index element={ <Home/>}></Route> 
      <Route path="/AboutMovie" element={<AboutMovie/>}/>
+     <Route path="/Register" element={<Register/>}/>
      <Route path='/ShowsPage' element={<Shows/>}></Route>
      <Route path='/SelectSeatsPage/:showid' element={<SelectSeats/>}></Route>
      <Route path='/LoginPage' element={<LoginPage/>}></Route>
