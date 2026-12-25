@@ -9,7 +9,7 @@ import Home from './Pages/Home.jsx'
 createRoot(document.getElementById('root')).render(
 //basename="/BookMyShow-Frontend/usersui"
    <StrictMode>
-  <BrowserRouter >
+  <BrowserRouter basename="/BookMyShow-Frontend/usersui">
    <App />
   </BrowserRouter>
    
