@@ -11,6 +11,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <BrowserRouter basename="/BookMyShow-Frontend/Adminsui">
       <AuthProvider>
         <App />
+        
       </AuthProvider>
     </BrowserRouter>
   </React.StrictMode>
